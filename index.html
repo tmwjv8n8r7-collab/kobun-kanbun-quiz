@@ -120,12 +120,11 @@
     .qz-auto { border: 1px solid var(--line2); background: var(--card); border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 600; color: var(--sub); cursor: pointer; white-space: nowrap; }
     .qz-auto.on { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
 
-    .qz-stage { flex: 0 0 42%; display: flex; align-items: center; justify-content: center; padding: 8px 16px; overflow: hidden; }
-    .qz-stage.compact { flex: 1 1 0; min-height: 64px; padding: 6px 16px; }
-    .qz-stage.compact + .qz-choices { flex: 0 0 auto; }
-    .qz-stage.compact + .qz-choices .ch { flex: 0 0 auto; min-height: 38px; padding-top: 5px; padding-bottom: 5px; }
-    .qz-stage.compact .q-card { border-radius: 16px; padding: 8px 16px; }
-    .qz-stage.compact .q-read { display: none; }
+    .qz-stage { flex: 0 0 35%; display: flex; align-items: center; justify-content: center; padding: 8px 14px 6px; overflow: hidden; }
+    .qz-stage.compact { flex: 0 0 26%; min-height: 56px; padding: 4px 14px; }
+    .qz-stage.compact .q-card { border-radius: 16px; padding: 6px 16px; }
+    .qz-stage.compact .q-stack { flex-direction: row; gap: 8px; }
+    .qz-stage.compact .q-read { display: block; font-size: 12px; margin-top: 0; }
     .q-card { width: 100%; height: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; padding: 14px 18px; position: relative; }
     .q-card .kind { position: absolute; top: 12px; left: 16px; font-size: 11px; color: var(--mute); letter-spacing: 0.12em; font-weight: 600; }
     .q-v { white-space: nowrap; writing-mode: vertical-rl; text-orientation: mixed; font-family: var(--mincho); font-weight: 700; line-height: 1.2; letter-spacing: 0.08em; max-height: 100%; max-width: 100%; }
@@ -134,19 +133,19 @@
     .q-read { font-family: var(--mincho); font-size: 14px; color: var(--sub); margin-top: 8px; letter-spacing: 0.06em; }
     .q-read.v { writing-mode: vertical-rl; margin-top: 0; margin-right: 10px; height: auto; max-height: 100%; }
 
-    .qz-choices { flex: 1 1 auto; display: flex; flex-direction: column; gap: 8px; padding: 6px 16px 12px; overflow: hidden; justify-content: stretch; }
-    .ch { flex: 1 1 0; min-height: 0; display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; border: 1.5px solid var(--line2); background: var(--card); border-radius: 14px; padding: 6px 14px 6px 12px; cursor: pointer; box-shadow: var(--shadow); transition: background .15s, border-color .15s; overflow: hidden; }
-    .ch .lb { flex: 0 0 auto; width: 22px; font-size: 13px; font-weight: 700; color: var(--mute); text-align: center; }
-    .ch .tx { flex: 1 1 auto; font-size: 16.5px; font-weight: 600; line-height: 1.4; color: var(--ink); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; word-break: break-all; }
-    .ch .mk { flex: 0 0 auto; width: 26px; text-align: center; font-size: 22px; font-weight: 800; line-height: 1; }
+    .qz-choices { flex: 1 0 27%; min-height: 150px; display: flex; flex-direction: row-reverse; gap: 8px; padding: 6px 12px 12px; overflow: hidden; }
+    .ch { flex: 1 1 0; min-width: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; border: 1.5px solid var(--line2); background: var(--card); border-radius: 14px; padding: 10px 3px 10px; cursor: pointer; box-shadow: var(--shadow); transition: background .15s, border-color .15s; overflow: hidden; font-family: var(--gothic); }
+    .ch .lb { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: var(--sub); background: var(--card2); margin-bottom: 10px; line-height: 1; }
+    .ch .txw { flex: 1 1 auto; min-height: 0; width: 100%; display: flex; align-items: flex-start; justify-content: center; overflow: hidden; }
+    .ch .tx { writing-mode: vertical-rl; text-orientation: mixed; max-height: 100%; max-width: 100%; font-size: 17px; font-weight: 600; line-height: 1.35; letter-spacing: 0.04em; color: var(--ink); text-align: start; }
     .ch.ok { border-color: var(--ok); background: var(--ok-soft); }
-    .ch.ok .mk, .ch.ok .lb { color: var(--ok); }
+    .ch.ok .lb { background: var(--ok); color: #fff; font-size: 17px; font-weight: 800; }
     .ch.ng { border-color: var(--ng); background: var(--ng-soft); }
-    .ch.ng .mk, .ch.ng .lb { color: var(--ng); }
+    .ch.ng .lb { background: var(--ng); color: #fff; font-size: 17px; font-weight: 800; }
     .ch.dim { opacity: 0.55; }
     .ch:disabled { cursor: default; }
 
-    .qz-result { flex: 0 1 auto; max-height: 62%; margin: 0 12px 10px; background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--ng); border-radius: 18px; box-shadow: 0 -4px 24px rgba(40,35,28,0.10); padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; overflow: hidden; animation: rise .22s ease-out; }
+    .qz-result { flex: 0 1 auto; max-height: 50%; min-height: 0; margin: 0 12px 10px; background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--ng); border-radius: 18px; box-shadow: 0 -4px 24px rgba(40,35,28,0.10); padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; overflow: hidden; animation: rise .22s ease-out; }
     .qz-result.ok { border-top-color: var(--ok); }
     @keyframes rise { from { transform: translateY(16px); opacity: 0; } to { transform: none; opacity: 1; } }
     .rs-head { display: flex; align-items: baseline; gap: 8px; }
@@ -561,7 +560,8 @@ function fitQuestion() {
   const stack = el.parentElement && el.parentElement.classList.contains("q-stack") ? el.parentElement : el;
   const over = () => stack.scrollHeight > availH + 1 || stack.getBoundingClientRect().height > availH + 1 || el.getBoundingClientRect().width > availW + 1 || el.getBoundingClientRect().height > availH + 1 || (stack !== el && stack.getBoundingClientRect().width > availW + 1);
   while (over() && px > 12 && guard < 60) { px -= 1; el.style.fontSize = px + "px"; guard++; }
-  if (el.dataset.fit === "v" && (px < 26 || over())) {
+  const compactStage = !!card.closest(".qz-stage.compact");
+  if (el.dataset.fit === "v" && (px < (compactStage ? 17 : 26) || over())) {
     const txt = el.textContent;
     const read = stack !== el ? stack.querySelector(".q-read") : null;
     const readTxt = read ? read.textContent : "";
@@ -601,7 +601,7 @@ function renderQuiz() {
       else cls += " dim";
     }
     return '<button type="button" class="' + cls + '" ' + (answered ? "disabled" : "") + ' onclick="pickChoice(' + i + ')">' +
-      '<span class="lb">' + KANA_LABELS[i] + '</span><span class="tx">' + esc(tidy(ch)) + '</span><span class="mk">' + mk + '</span></button>';
+      '<span class="lb">' + (mk || KANA_LABELS[i]) + '</span><span class="txw"><span class="tx">' + esc(tidy(ch)) + '</span></span></button>';
   }).join("");
 
   const stageH = Math.round(H * (showResult ? 0.30 : 0.42)) - 30;
@@ -624,7 +624,7 @@ function renderQuiz() {
       '<div class="qz-mid"><div class="bar"><i style="width:' + prog + '%"></i></div><span class="qz-count">' + (state.qIndex + 1) + ' / ' + total + '</span></div>' +
       '<button class="qz-auto ' + (state.autoAdvance ? "on" : "") + '" onclick="state.autoAdvance=!state.autoAdvance;render()">自動 ' + (state.autoAdvance ? "ON" : "OFF") + '</button>' +
     '</div>' +
-    '<div class="qz-stage' + (showResult ? " compact" : "") + '"' + (showResult ? "" : ' style="flex-basis:42%"') + '><div class="q-card">' + questionBlock(cur) + '</div></div>' +
+    '<div class="qz-stage' + (showResult ? " compact" : "") + '"' + (showResult ? "" : ' style="flex-basis:35%"') + '><div class="q-card">' + questionBlock(cur) + '</div></div>' +
     '<div class="qz-choices">' + choicesHtml + '</div>' +
     result +
   '</div>';
@@ -650,7 +650,7 @@ function fitResult() {
   let k = 1, guard = 0;
   const els = Array.from(body.querySelectorAll(".rs-ans,.rs-ex,.rs-tr"));
   const base = els.map(e => parseFloat(getComputedStyle(e).fontSize));
-  while (body.scrollHeight > body.clientHeight + 1 && k > 0.78 && guard < 8) {
+  while (body.scrollHeight > body.clientHeight + 1 && k > 0.6 && guard < 12) {
     k -= 0.04; guard++;
     els.forEach((e, i) => e.style.fontSize = (base[i] * k).toFixed(1) + "px");
   }
@@ -658,17 +658,14 @@ function fitResult() {
 function fitChoices() {
   const btns = Array.from(document.querySelectorAll(".qz-choices .ch"));
   if (!btns.length) return;
-  let smallest = 99;
-  for (const b of btns) {
-    const t = b.querySelector(".tx");
-    let px = 16.5;
-    t.style.fontSize = px + "px";
-    let guard = 0;
-    while ((t.scrollHeight > t.clientHeight + 1 || b.scrollHeight > b.clientHeight + 1) && px > 11 && guard < 12) {
-      px -= 0.5; t.style.fontSize = px + "px"; guard++;
-    }
-    smallest = Math.min(smallest, px);
-  }
+  const items = btns.map(b => ({ w: b.querySelector(".txw"), t: b.querySelector(".tx") }));
+  const fits = () => items.every(({ w, t }) => {
+    const wr = w.getBoundingClientRect(), tr = t.getBoundingClientRect();
+    return tr.height <= wr.height + 1 && tr.width <= wr.width + 0.5 && t.scrollWidth <= t.clientWidth + 1;
+  });
+  let px = 17.5, guard = 0;
+  items.forEach(({ t }) => { t.style.fontSize = px + "px"; });
+  while (!fits() && px > 9.5 && guard < 20) { px -= 0.5; guard++; items.forEach(({ t }) => { t.style.fontSize = px + "px"; }); }
 }
 
 function navHtml() {
